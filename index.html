@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Payment Portal - UK Clients</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #635bff;
+            --primary-dark: #5a52e5;
+            --secondary: #f6f9fc;
+            --dark: #424770;
+            --light: #ffffff;
+            --error: #e2596b;
+            --success: #1aaf4c;
+            --border: #e1e1e1;
+            --text: #32325d;
+            --shadow: 0 4px 6px rgba(50, 50, 93, 0.11), 0 1px 3px rgba(0, 0, 0, 0.08);
+        }
+        
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+        }
+        
+        body {
+            background-color: var(--secondary);
+            color: var(--text);
+            line-height: 1.6;
+            padding: 20px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+        }
+        
+        .container {
+            width: 100%;
+            max-width: 500px;
+            background: var(--light);
+            border-radius: 12px;
+            box-shadow: var(--shadow);
+            overflow: hidden;
+        }
+        
+        .header {
+            background: var(--primary);
+            color: white;
+            padding: 20px;
+            text-align: center;
+        }
+        
+        .logo {
+            font-weight: bold;
+            font-size: 24px;
+            margin-bottom: 10px;
+        }
+        
+        .content {
+            padding: 30px;
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+            font-size: 14px;
+            color: var(--dark);
+        }
+        
+        input, select {
+            width: 100%;
+            padding: 12px 15px;
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            font-size: 16px;
+            transition: all 0.2s ease;
+        }
+        
+        input:focus, select:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 2px rgba(99, 91, 255, 0.2);
+        }
+        
+        .error {
+            color: var(--error);
+            font-size: 12px;
+            margin-top: 5px;
+            display: none;
+        }
+        
+        .row {
+            display: flex;
+            gap: 15px;
+        }
+        
+        .row .form-group {
+            flex: 1;
+        }
+        
+        .button {
+            background: var(--primary);
+            color: white;
+            border: none;
+            padding: 15px;
+            border-radius: 6px;
+            font-size: 16px;
+            font-weight: 600;
+            width: 100%;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            box-shadow: var(--shadow);
+        }
+        
+        .button:hover {
+            background: var(--primary-dark);
+            transform: translateY(-1px);
+        }
+        
+        .button:active {
+            transform: translateY(0);
+        }
+        
+        .secure-notice {
+            text-align: center;
+            margin-top: 20px;
+            font-size: 14px;
+            color: #8898aa;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 5px;
+        }
+        
+        .info-box {
+            background: #f8f9fa;
+            padding: 15px;
+            border-radius: 6px;
+            margin-bottom: 20px;
+            font-size: 14px;
+            border-left: 3px solid var(--primary);
+        }
+        
+        .success-message {
+            display: none;
+            text-align: center;
+            padding: 30px;
+            color: var(--success);
+        }
+        
+        .success-icon {
+            font-size: 48px;
+            margin-bottom: 15px;
+        }
+        
+        .loading {
+            display: none;
+            text-align: center;
+            padding: 20px;
+        }
+        
+        .spinner {
+            border: 3px solid #f3f3f3;
+            border-top: 3px solid var(--primary);
+            border-radius: 50%;
+            width: 30px;
+            height: 30px;
+            animation: spin 1s linear infinite;
+            margin: 0 auto 15px;
+        }
+        
+        .card-icons {
+            display: flex;
+            gap: 10px;
+            margin-top: 5px;
+        }
+        
+        .card-icon {
+            width: 40px;
+            height: 24px;
+            background: #f1f1f1;
+            border-radius: 3px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 12px;
+            color: #777;
+        }
+        
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        
+        @media (max-width: 600px) {
+            .row {
+                flex-direction: column;
+                gap: 0;
+            }
+            
+            .content {
+                padding: 20px;
+            }
+            
+            body {
+                padding: 10px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <div class="logo">GlobalPay</div>
+            <div>Secure Payment Portal</div>
+        </div>
+        
+        <div class="content">
+            <div class="info-box">
+                <strong>Payment For: WhatsApp Marketing Services</strong><br>
+                <strong>Amount: £95.00</strong>
+            </div>
+            
+            <form id="payment-form">
+                <div class="form-group">
+                    <label for="card-number">Card Number</label>
+                    <input type="text" id="card-number" placeholder="1234 5678 9012 3456" maxlength="19" autocomplete="off">
+                    <div class="error" id="card-number-error">Please enter a valid card number</div>
+                    <div class="card-icons">
+                        <div class="card-icon">VISA</div>
+                        <div class="card-icon">MC</div>
+                        <div class="card-icon">AMEX</div>
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label for="card-name">Name on Card</label>
+                    <input type="text" id="card-name" placeholder="John Doe" autocomplete="off">
+                    <div class="error" id="card-name-error">Please enter the name on card</div>
+                </div>
+                
+                <div class="row">
+                    <div class="form-group">
+                        <label for="expiry">Expiry Date</label>
+                        <input type="text" id="expiry" placeholder="MM/YY" maxlength="5" autocomplete="off">
+                        <div class="error" id="expiry-error">Please enter a valid expiry date</div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="cvc">CVC</label>
+                        <input type="text" id="cvc" placeholder="123" maxlength="4" autocomplete="off">
+                        <div class="error" id="cvc-error">Please enter a valid CVC</div>
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label for="email">Email Address</label>
+                    <input type="email" id="email" placeholder="your@email.com" autocomplete="off">
+                    <div class="error" id="email-error">Please enter a valid email address</div>
+                </div>
+                
+                <button type="submit" class="button" id="submit-button">Pay £95.00</button>
+                
+                <div class="secure-notice">
+                    <i class="fas fa-lock"></i>
+                    Payments are secure and encrypted
+                </div>
+            </form>
+            
+            <div class="loading" id="loading">
+                <div class="spinner"></div>
+                Processing your payment...
+            </div>
+            
+            <div class="success-message" id="success-message">
+                <div class="success-icon">✓</div>
+                <h3>Payment Successful!</h3>
+                <p>Thank you for your payment. A receipt has been sent to your email.</p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const paymentForm = document.getElementById('payment-form');
+            const loading = document.getElementById('loading');
+            const successMessage = document.getElementById('success-message');
+            
+            // Format card number
+            const cardNumberInput = document.getElementById('card-number');
+            cardNumberInput.addEventListener('input', function() {
+                let value = this.value.replace(/\D/g, '');
+                if (value.length > 16) value = value.slice(0, 16);
+                
+                // Format with spaces
+                let formattedValue = '';
+                for (let i = 0; i < value.length; i++) {
+                    if (i > 0 && i % 4 === 0) formattedValue += ' ';
+                    formattedValue += value[i];
+                }
+                
+                this.value = formattedValue;
+            });
+            
+            // Format expiry date
+            const expiryInput = document.getElementById('expiry');
+            expiryInput.addEventListener('input', function() {
+                let value = this.value.replace(/\D/g, '');
+                if (value.length > 4) value = value.slice(0, 4);
+                
+                if (value.length > 2) {
+                    this.value = value.slice(0, 2) + '/' + value.slice(2);
+                } else {
+                    this.value = value;
+                }
+            });
+            
+            paymentForm.addEventListener('submit', function(e) {
+                e.preventDefault();
+                if (validateForm()) {
+                    processPayment();
+                }
+            });
+            
+            function validateForm() {
+                let isValid = true;
+                
+                // Validate card number (simple 16-digit check)
+                const cardNumber = document.getElementById('card-number');
+                const cardDigits = cardNumber.value.replace(/\D/g, '');
+                if (!/^\d{16}$/.test(cardDigits)) {
+                    document.getElementById('card-number-error').style.display = 'block';
+                    isValid = false;
+                } else {
+                    document.getElementById('card-number-error').style.display = 'none';
+                }
+                
+                // Validate name
+                const cardName = document.getElementById('card-name');
+                if (!cardName.value.trim()) {
+                    document.getElementById('card-name-error').style.display = 'block';
+                    isValid = false;
+                } else {
+                    document.getElementById('card-name-error').style.display = 'none';
+                }
+                
+                // Validate expiry date
+                const expiry = document.getElementById('expiry');
+                if (!/^\d{2}\/\d{2}$/.test(expiry.value)) {
+                    document.getElementById('expiry-error').style.display = 'block';
+                    isValid = false;
+                } else {
+                    document.getElementById('expiry-error').style.display = 'none';
+                }
+                
+                // Validate CVC
+                const cvc = document.getElementById('cvc');
+                if (!/^\d{3,4}$/.test(cvc.value)) {
+                    document.getElementById('cvc-error').style.display = 'block';
+                    isValid = false;
+                } else {
+                    document.getElementById('cvc-error').style.display = 'none';
+                }
+                
+                // Validate email
+                const email = document.getElementById('email');
+                if (!/^\S+@\S+\.\S+$/.test(email.value)) {
+                    document.getElementById('email-error').style.display = 'block';
+                    isValid = false;
+                } else {
+                    document.getElementById('email-error').style.display = 'none';
+                }
+                
+                return isValid;
+            }
+            
+            function processPayment() {
+                // Show loading
+                paymentForm.style.display = 'none';
+                loading.style.display = 'block';
+                
+                // Simulate payment processing
+                setTimeout(function() {
+                    loading.style.display = 'none';
+                    successMessage.style.display = 'block';
+                }, 2000);
+            }
+        });
+    </script>
+</body>
+</html>
